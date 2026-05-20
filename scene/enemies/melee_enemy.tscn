@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://8yl3ier6nd40"]
+
+[ext_resource type="Texture2D" uid="uid://dfoyf34816m4h" path="res://resources/texture/源石虫.png" id="1_enemy_tex"]
+[ext_resource type="Script" uid="uid://diwi6da771nvo" path="res://scripts/enemies/melee_enemy.gd" id="2_melee_script"]
+[ext_resource type="Script" uid="uid://c6j7r4adhtrsn" path="res://scripts/player/health_component.gd" id="3_health_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+radius = 16.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3dfk"]
+atlas = ExtResource("1_enemy_tex")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i314j"]
+atlas = ExtResource("1_enemy_tex")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ifan"]
+atlas = ExtResource("1_enemy_tex")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01ph0"]
+atlas = ExtResource("1_enemy_tex")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2j1iq"]
+atlas = ExtResource("1_enemy_tex")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8252"]
+atlas = ExtResource("1_enemy_tex")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p6acd"]
+atlas = ExtResource("1_enemy_tex")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8b21"]
+atlas = ExtResource("1_enemy_tex")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tioro"]
+atlas = ExtResource("1_enemy_tex")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sfnur"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3dfk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i314j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ifan")
+}],
+"loop": true,
+"name": &"enemy1",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01ph0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2j1iq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d8252")
+}],
+"loop": true,
+"name": &"enemy2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p6acd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8b21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tioro")
+}],
+"loop": true,
+"name": &"enemy3",
+"speed": 5.0
+}]
+
+[node name="MeleeEnemy" type="CharacterBody2D" unique_id=1924261943]
+collision_layer = 2
+script = ExtResource("2_melee_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1057558460]
+shape = SubResource("CircleShape2D_enemy")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=24776318]
+script = ExtResource("3_health_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2074805234]
+sprite_frames = SubResource("SpriteFrames_sfnur")
+animation = &"enemy3"

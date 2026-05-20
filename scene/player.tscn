@@ -1,0 +1,184 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" uid="uid://bit88jhjd737e" path="res://resources/texture/W.png" id="1_player_tex"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="2_player_script"]
+[ext_resource type="Script" path="res://scripts/player/health_component.gd" id="3_health_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 14.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_melee"]
+size = Vector2(50, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_down1"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_down2"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_down3"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_down4"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_left1"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_left2"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_left3"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_left4"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_right1"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_right2"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_right3"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_right4"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_up1"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_up2"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_up3"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_up4"]
+atlas = ExtResource("1_player_tex")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_down1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_down2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_down3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_down4")
+}],
+"loop": true,
+"name": &"normol_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_left1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_left2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_left3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_left4")
+}],
+"loop": true,
+"name": &"normol_left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_right1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_right2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_right3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_right4")
+}],
+"loop": true,
+"name": &"normol_right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_up1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_up2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_up3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_up4")
+}],
+"loop": true,
+"name": &"normol_up",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("2_player_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_player")
+autoplay = "normol_right"
+scale = Vector2(2, 2)
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_health_script")
+max_health = 100.0
+invincibility_duration = 0.5
+
+[node name="MeleeHitBox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHitBox"]
+position = Vector2(35, 0)
+shape = SubResource("RectangleShape2D_melee")
+
+[node name="RangedSpawnPoint" type="Marker2D" parent="."]
+position = Vector2(40, -20)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 5.0
+drag_left_enabled = true
+drag_right_enabled = true
+drag_top_enabled = true
+drag_bottom_enabled = true
+limit_smoothed = true

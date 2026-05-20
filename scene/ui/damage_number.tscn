@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/damage_number.gd" id="1_script"]
+
+[node name="DamageNumber" type="Label"]
+script = ExtResource("1_script")
+float_speed = 30.0
+duration = 0.8

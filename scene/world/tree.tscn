@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_spawner.gd" id="1_spawner_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
+size = Vector2(40, 120)
+
+[node name="Tree" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="TreeVisual" type="ColorRect" parent="."]
+position = Vector2(-20, -120)
+size = Vector2(40, 120)
+color = Color(0.2, 0.5, 0.15, 1)
+
+[node name="TreeTop" type="ColorRect" parent="."]
+position = Vector2(-35, -160)
+size = Vector2(70, 50)
+color = Color(0.15, 0.6, 0.1, 1)
+
+[node name="EnemySpawner" type="Node2D" parent="."]
+position = Vector2(0, -110)
+script = ExtResource("1_spawner_script")

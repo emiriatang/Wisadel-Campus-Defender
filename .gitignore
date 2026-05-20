@@ -1,0 +1,25 @@
+# Godot 4+ 项目 .gitignore
+
+# Godot-specific ignores
+.godot/
+*.import
+export_presets.cfg
+
+# Imported translations
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+
+# System files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://brn2jges56ute"]
+
+[ext_resource type="Script" uid="uid://bfyfeyf4yny45" path="res://scripts/enemies/boss.gd" id="2_boss_script"]
+[ext_resource type="Texture2D" uid="uid://dfoyf34816m4h" path="res://resources/texture/源石虫.png" id="3_a8v17"]
+[ext_resource type="Script" uid="uid://c6j7r4adhtrsn" path="res://scripts/player/health_component.gd" id="3_health_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_boss_body"]
+radius = 48.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_boss_melee"]
+radius = 80.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64we2"]
+atlas = ExtResource("3_a8v17")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npdlx"]
+atlas = ExtResource("3_a8v17")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62i0a"]
+atlas = ExtResource("3_a8v17")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0qv0c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64we2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npdlx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62i0a")
+}],
+"loop": true,
+"name": &"Boss",
+"speed": 5.0
+}]
+
+[node name="Boss" type="CharacterBody2D" unique_id=570463902]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_boss_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1417521871]
+shape = SubResource("CircleShape2D_boss_body")
+
+[node name="WarningArea" type="Sprite2D" parent="." unique_id=1871137071]
+modulate = Color(1, 0.3, 0.3, 0.5)
+position = Vector2(0, -60)
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1848788412]
+script = ExtResource("3_health_script")
+max_health = 500.0
+
+[node name="MeleeHitBox" type="Area2D" parent="." unique_id=408936948]
+collision_layer = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHitBox" unique_id=1157600535]
+shape = SubResource("CircleShape2D_boss_melee")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=456688862]
+sprite_frames = SubResource("SpriteFrames_0qv0c")
+animation = &"Boss"
