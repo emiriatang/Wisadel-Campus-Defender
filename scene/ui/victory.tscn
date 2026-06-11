@@ -60,9 +60,14 @@ theme_override_constants/separation = 20
 custom_minimum_size = Vector2(150, 50)
 text = "Play Again"
 
+[node name="CreditsButton" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(150, 50)
+text = "致谢"
+
 [node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(150, 50)
 text = "Quit"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/RestartButton" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/CreditsButton" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/QuitButton" to="." method="_on_quit_pressed"]

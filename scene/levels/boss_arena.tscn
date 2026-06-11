@@ -1,13 +1,14 @@
-[gd_scene load_steps=9 format=3 uid="uid://c1xj8c2mspgdy"]
+[gd_scene format=4 uid="uid://c1xj8c2mspgdy"]
 
 [ext_resource type="Texture2D" uid="uid://bgno4145pnru5" path="res://resources/texture/瓦片.png" id="1_tile_tex"]
-[ext_resource type="PackedScene" uid="uid://bqkuelrfwivss" path="res://scene/player.tscn" id="2_player_scene"]
-[ext_resource type="PackedScene" uid="uid://dqwnr3mfsw3pk" path="res://scene/enemies/boss.tscn" id="3_boss_scene"]
-[ext_resource type="PackedScene" uid="uid://b1xa2bk7epxrc" path="res://scene/ui/hud.tscn" id="4_hud_scene"]
-[ext_resource type="Script" path="res://scripts/world/level_manager.gd" id="5_level_manager"]
-[ext_resource type="Script" path="res://scripts/ui/damage_number_spawner.gd" id="6_damage_spawner"]
-[ext_resource type="Script" path="res://scripts/world/boss_arena_manager.gd" id="7_arena_manager"]
-[ext_resource type="Script" path="res://scripts/world/floor_painter.gd" id="8_floor_painter"]
+[ext_resource type="PackedScene" path="res://scene/player.tscn" id="2_player_scene"]
+[ext_resource type="PackedScene" uid="uid://brn2jges56ute" path="res://scene/enemies/boss.tscn" id="3_boss_scene"]
+[ext_resource type="PackedScene" path="res://scene/ui/hud.tscn" id="4_hud_scene"]
+[ext_resource type="Script" uid="uid://ckifwaq370ab2" path="res://scripts/world/level_manager.gd" id="5_level_manager"]
+[ext_resource type="Script" uid="uid://bfmreubvqadgl" path="res://scripts/ui/damage_number_spawner.gd" id="6_damage_spawner"]
+[ext_resource type="Script" uid="uid://6doej0ekedfs" path="res://scripts/world/boss_arena_manager.gd" id="7_arena_manager"]
+[ext_resource type="Script" uid="uid://bvhabf48wppa2" path="res://scripts/world/floor_painter.gd" id="8_floor_painter"]
+[ext_resource type="Script" path="res://scripts/world/camera_controller.gd" id="9_camera"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_arena"]
 texture = ExtResource("1_tile_tex")
@@ -33,52 +34,60 @@ size = Vector2(3000, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(20, 800)
 
-[node name="BossArena" type="Node2D"]
+[node name="BossArena" type="Node2D" unique_id=184911114]
 
-[node name="GroundVisual" type="TileMapLayer" parent="."]
-tile_set = SubResource("TileSet_arena")
-tile_map_data = PackedByteArray("AAABAAEAAQAAAAAAAgABAAEAAQAAAAAAAwABAAEAAQAAAAAABAABAAEAAQAAAAAABQABAAEAAQAAAAAAEwABAAEAAQAAAAAAFAABAAEAAQAAAAAAFQABAAEAAQAAAAAAFgABAAEAAQAAAAAAFwABAAEAAQAAAAA=")
+[node name="GroundVisual" type="TileMapLayer" parent="." unique_id=1649089955]
 position = Vector2(0, 320)
+tile_set = SubResource("TileSet_arena")
 
-[node name="GroundCollision" type="StaticBody2D" parent="."]
+[node name="GroundCollision" type="StaticBody2D" parent="." unique_id=2093897790]
 position = Vector2(1500, 340)
-collision_layer = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundCollision"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundCollision" unique_id=1585837795]
 shape = SubResource("RectangleShape2D_ground")
 
-[node name="LeftWall" type="StaticBody2D" parent="."]
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1222534766]
 position = Vector2(-10, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=231927946]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(3000, 0)
 collision_layer = 1
 collision_mask = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
 shape = SubResource("RectangleShape2D_wall")
 
-[node name="Player" parent="." instance=ExtResource("2_player_scene")]
-position = Vector2(150, 260)
+[node name="HUD" parent="." unique_id=634058594 instance=ExtResource("4_hud_scene")]
 
-[node name="Boss" parent="." instance=ExtResource("3_boss_scene")]
+[node name="Player" parent="." unique_id=487312281 instance=ExtResource("2_player_scene")]
+position = Vector2(150, -250)
+
+[node name="Boss" parent="." unique_id=609590245 instance=ExtResource("3_boss_scene")]
 position = Vector2(800, 220)
 
-[node name="HUD" parent="." instance=ExtResource("4_hud_scene")]
-
-[node name="LevelManager" type="Node2D" parent="."]
+[node name="LevelManager" type="Node2D" parent="." unique_id=1462813644]
 script = ExtResource("5_level_manager")
 level_length = 99999.0
 
-[node name="DamageNumberSpawner" type="Node" parent="."]
+[node name="DamageNumberSpawner" type="Node" parent="." unique_id=534942095]
 script = ExtResource("6_damage_spawner")
 
-[node name="BossArenaManager" type="Node2D" parent="."]
+[node name="BossArenaManager" type="Node2D" parent="." unique_id=977229082]
 script = ExtResource("7_arena_manager")
 
-[node name="FloorPainter" type="Node" parent="."]
+[node name="FloorPainter" type="Node" parent="." unique_id=2050084172]
 script = ExtResource("8_floor_painter")
 tilemap_path = NodePath("../GroundVisual")
 floor_row_y = 0
-start_x = 0
-end_x = 15
-source_id = 0
-atlas_x = 1
-atlas_y = 0
+end_x = 188
+rows = 3
+
+[node name="CameraController" type="Node2D" parent="."]
+script = ExtResource("9_camera")
+right_limit = 3000.0
+follow_speed = 8.0
+
+[node name="Camera2D" type="Camera2D" parent="CameraController"]

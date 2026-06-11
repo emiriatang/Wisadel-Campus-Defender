@@ -20,6 +20,11 @@ func _ready() -> void:
 		tween.tween_property(_title_label, "modulate:a", 0.3, 0.8)
 		tween.tween_property(_title_label, "modulate:a", 1.0, 0.8)
 
+	# 显示3秒后自动跳转致谢
+	await get_tree().create_timer(3.0).timeout
+	if is_instance_valid(self):
+		_on_credits_pressed()
+
 
 func _on_restart_pressed() -> void:
 	GameManager.reset()
@@ -28,3 +33,8 @@ func _on_restart_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_credits_pressed() -> void:
+	GameManager.reset()
+	get_tree().change_scene_to_file("res://scene/ui/credits_screen.tscn")

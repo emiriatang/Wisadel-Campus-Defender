@@ -1,0 +1,198 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_panel.gd" id="1_script"]
+
+[node name="SettingsPanel" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3)
+mouse_filter = 1
+
+[node name="Panel" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -270.0
+offset_right = 320.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MC" type="MarginContainer" parent="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MC"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scroll_horizontal_enabled = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MC/ScrollContainer"]
+theme_override_constants/separation = 8
+
+[node name="AudioContainer" type="VBoxContainer" parent="Panel/MC/ScrollContainer/VBoxContainer"]
+
+[node name="AudioLabel" type="Label" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer"]
+text = "音频设置"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.8, 0.8, 1, 1)
+
+[node name="MasterContainer" type="HBoxContainer" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer"]
+theme_override_constants/separation = 10
+
+[node name="MasterLabel" type="Label" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer/MasterContainer"]
+custom_minimum_size = Vector2(80, 24)
+text = "主音量"
+
+[node name="MasterSlider" type="HSlider" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer/MasterContainer"]
+custom_minimum_size = Vector2(180, 24)
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.8
+size_flags_horizontal = 3
+
+[node name="MasterValueLabel" type="Label" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer/MasterContainer"]
+custom_minimum_size = Vector2(40, 24)
+text = "80%"
+
+[node name="BGMContainer" type="HBoxContainer" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer"]
+theme_override_constants/separation = 10
+
+[node name="BGMLabel" type="Label" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer/BGMContainer"]
+custom_minimum_size = Vector2(80, 24)
+text = "背景音乐"
+
+[node name="BGMToggle" type="CheckButton" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer/BGMContainer"]
+button_pressed = true
+
+[node name="BGMSlider" type="HSlider" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer/BGMContainer"]
+custom_minimum_size = Vector2(130, 24)
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.8
+size_flags_horizontal = 3
+
+[node name="BGMValueLabel" type="Label" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer/BGMContainer"]
+custom_minimum_size = Vector2(40, 24)
+text = "80%"
+
+[node name="SFXContainer" type="HBoxContainer" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer"]
+theme_override_constants/separation = 10
+
+[node name="SFXLabel" type="Label" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer/SFXContainer"]
+custom_minimum_size = Vector2(80, 24)
+text = "游戏音效"
+
+[node name="SFXToggle" type="CheckButton" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer/SFXContainer"]
+button_pressed = true
+
+[node name="SFXSlider" type="HSlider" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer/SFXContainer"]
+custom_minimum_size = Vector2(130, 24)
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.8
+size_flags_horizontal = 3
+
+[node name="SFXValueLabel" type="Label" parent="Panel/MC/ScrollContainer/VBoxContainer/AudioContainer/SFXContainer"]
+custom_minimum_size = Vector2(40, 24)
+text = "80%"
+
+[node name="VideoContainer" type="VBoxContainer" parent="Panel/MC/ScrollContainer/VBoxContainer"]
+
+[node name="VideoLabel" type="Label" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer"]
+text = "画面设置"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.8, 0.8, 1, 1)
+
+[node name="BrightnessContainer" type="HBoxContainer" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer"]
+theme_override_constants/separation = 10
+
+[node name="BrightnessLabel" type="Label" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer/BrightnessContainer"]
+custom_minimum_size = Vector2(80, 24)
+text = "画面亮度"
+
+[node name="BrightnessSlider" type="HSlider" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer/BrightnessContainer"]
+custom_minimum_size = Vector2(180, 24)
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.5
+size_flags_horizontal = 3
+
+[node name="BrightnessValueLabel" type="Label" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer/BrightnessContainer"]
+custom_minimum_size = Vector2(40, 24)
+text = "50%"
+
+[node name="ResolutionContainer" type="HBoxContainer" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer"]
+theme_override_constants/separation = 10
+
+[node name="ResolutionLabel" type="Label" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer/ResolutionContainer"]
+custom_minimum_size = Vector2(80, 24)
+text = "分辨率"
+
+[node name="ResolutionOption" type="OptionButton" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer/ResolutionContainer"]
+custom_minimum_size = Vector2(180, 24)
+size_flags_horizontal = 3
+
+[node name="FullscreenContainer" type="HBoxContainer" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer"]
+theme_override_constants/separation = 10
+
+[node name="FullscreenLabel" type="Label" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer/FullscreenContainer"]
+custom_minimum_size = Vector2(80, 24)
+text = "全屏模式"
+
+[node name="FullscreenToggle" type="CheckButton" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer/FullscreenContainer"]
+
+[node name="QualityContainer" type="HBoxContainer" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer"]
+theme_override_constants/separation = 10
+
+[node name="QualityLabel" type="Label" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer/QualityContainer"]
+custom_minimum_size = Vector2(80, 24)
+text = "画质等级"
+
+[node name="QualityOption" type="OptionButton" parent="Panel/MC/ScrollContainer/VBoxContainer/VideoContainer/QualityContainer"]
+custom_minimum_size = Vector2(180, 24)
+size_flags_horizontal = 3
+
+[node name="ButtonContainer" type="HBoxContainer" parent="Panel/MC/ScrollContainer/VBoxContainer"]
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="BackToTitleButton" type="Button" parent="Panel/MC/ScrollContainer/VBoxContainer/ButtonContainer"]
+custom_minimum_size = Vector2(110, 36)
+text = "返回标题"
+
+[node name="ResetButton" type="Button" parent="Panel/MC/ScrollContainer/VBoxContainer/ButtonContainer"]
+custom_minimum_size = Vector2(110, 36)
+text = "恢复默认设置"
+
+[node name="CloseButton" type="Button" parent="Panel/MC/ScrollContainer/VBoxContainer/ButtonContainer"]
+custom_minimum_size = Vector2(110, 36)
+text = "关闭"

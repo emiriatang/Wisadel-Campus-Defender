@@ -20,12 +20,15 @@ var _sfx_monster_hit: AudioStream = preload("res://resources/audio/cowboy_monste
 var _sfx_monster_die: AudioStream = preload("res://resources/audio/cowboy_monsterdie.wav")
 var _sfx_powerup: AudioStream = preload("res://resources/audio/cowboy_powerup.wav")
 var _sfx_gunload: AudioStream = preload("res://resources/audio/cowboy_gunload.wav")
+var _sfx_talk: AudioStream = preload("res://resources/audio/talk.wav")
 
 var _bgm_normal: AudioStream = preload("res://resources/audio/1-27 Journey of the Prairie King (Overworld).mp3")
-var _bgm_boss: AudioStream = preload("res://resources/audio/1-28 Journey of the Prairie King (The Outlaw).mp3")
+var _bgm_boss: AudioStream = preload("res://resources/audio/1-29 Journey of the Prairie King (Final Boss & Ending).mp3")
 var _bgm_victory: AudioStream = preload("res://resources/audio/1-29 Journey of the Prairie King (Final Boss & Ending).mp3")
 
 var _current_bgm: BGMType = BGMType.NORMAL
+var _bgm_bus_idx: int = -1
+var _sfx_bus_idx: int = -1
 
 
 func _ready() -> void:
@@ -33,6 +36,15 @@ func _ready() -> void:
 	_bgm_player.bus = &"Master"
 	add_child(_bgm_player)
 	_start_bgm(BGMType.NORMAL)
+
+
+func set_audio_buses(bgm_idx: int, sfx_idx: int) -> void:
+	_bgm_bus_idx = bgm_idx
+	_sfx_bus_idx = sfx_idx
+	if _bgm_player:
+		_bgm_player.bus = &"BGM"
+	for player: AudioStreamPlayer in _sfx_players:
+		player.bus = &"SFX"
 
 
 ## 播放指定BGM
@@ -86,6 +98,9 @@ func play_monster_die() -> void:
 func play_gunload() -> void:
 	play_sfx(_sfx_gunload, -5.0)
 
+func play_talk() -> void:
+	play_sfx(_sfx_talk, 0.0)
+
 
 func _get_free_sfx_player() -> AudioStreamPlayer:
 	for player: AudioStreamPlayer in _sfx_players:
@@ -93,7 +108,7 @@ func _get_free_sfx_player() -> AudioStreamPlayer:
 			return player
 
 	var new_player: AudioStreamPlayer = AudioStreamPlayer.new()
-	new_player.bus = &"Master"
+	new_player.bus = &"SFX"
 	add_child(new_player)
 	_sfx_players.append(new_player)
 	return new_player

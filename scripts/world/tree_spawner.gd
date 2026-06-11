@@ -1,42 +1,53 @@
-## TreeSpawner - 树木生成器
-## 在道路两侧随机生成树木。树木作为装饰和小怪生成载体。
-class_name TreeSpawner
+## EnemyWaveSpawner - 敌人生成器
+## 仅启用两种生成模式:
+##   1. 屏幕右侧横向推进 — 敌人在相机右边缘地面高度生成，向左突进
+##   2. 屏幕顶部高空掉落 — 敌人在相机上方随机X位置生成，自由落体
+## 左侧、地面前方等所有其他生成点已关闭。
+class_name EnemyWaveSpawner
 extends Node2D
 
-## 树木场景
-@export var tree_scene: PackedScene
+## 生成模式枚举
+enum SpawnMode {
+	RIGHT_FLANK,  ## 右侧横向推进
+	TOP_DROP,     ## 顶部高空掉落
+}
 
-## 地面Y坐标（树木底部对齐位置）
-@export var ground_y: float = 300.0
-
-## 道路宽度（X轴中心到边缘的距离，无树区域）
-@export var road_width: float = 150.0
-
-## 树间距范围
-@export var spacing_min: float = 200.0
-@export var spacing_max: float = 400.0
-
-## 是否激活生成
-@export var is_active: bool = true
-
-## 生成区域前方的相机偏移
-@export var spawn_ahead_distance: float = 800.0
-@export var despawn_behind_distance: float = 600.0
-
-## 小怪场景（传给树木的生成器）
+## 小怪场景
 @export var enemy_scene: PackedScene
 
-var _next_spawn_x: float = 0.0
+## 地面 Y 坐标
+@export var ground_y: float = 300.0
+
+# ========== 右侧推进参数 ==========
+@export var right_spawn_interval_min: float = 3.0
+@export var right_spawn_interval_max: float = 6.0
+@export var right_spawn_count_min: int = 1
+@export var right_spawn_count_max: int = 2
+@export var right_spawn_speed: float = -120.0  ## 向左突进初始速度
+
+# ========== 顶部掉落参数 ==========
+@export var top_spawn_interval_min: float = 4.0
+@export var top_spawn_interval_max: float = 8.0
+@export var top_spawn_count_min: int = 1
+@export var top_spawn_count_max: int = 2
+@export var top_spawn_height: float = -200.0  ## 相机上方偏移（无绑定节点时的备选）
+@export var top_spawn_node: Node2D = null     ## 绑定此节点后，从该节点位置生成
+
+## 是否激活
+@export var is_active: bool = true
+
+var _right_timer: float = 0.0
+var _top_timer: float = 0.0
 var _camera: Camera2D
-var _spawned_trees: Array[Node2D] = []
-var _player_ref: Player = null
+var _player_ref: Player
 
 
 func _ready() -> void:
-	_next_spawn_x = 200.0
+	_reset_right_timer()
+	_reset_top_timer()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not is_active:
 		return
 
@@ -47,65 +58,93 @@ func _process(_delta: float) -> void:
 		_find_player()
 		return
 
-	var camera_right: float = _camera.get_screen_center_position().x + spawn_ahead_distance
+	# 右侧生成计时
+	_right_timer -= delta
+	if _right_timer <= 0.0:
+		_spawn_right_flank()
+		_reset_right_timer()
 
-	# 在相机前方生成树木
-	while _next_spawn_x < camera_right:
-		_spawn_tree_pair(_next_spawn_x)
-		_next_spawn_x += randf_range(spacing_min, spacing_max)
-
-	# 清理后方树木
-	_cleanup_trees()
+	# 顶部生成计时
+	_top_timer -= delta
+	if _top_timer <= 0.0:
+		_spawn_top_drop()
+		_reset_top_timer()
 
 
-func _spawn_tree_pair(x: float) -> void:
-	if not tree_scene:
+func _reset_right_timer() -> void:
+	_right_timer = randf_range(right_spawn_interval_min, right_spawn_interval_max)
+
+
+func _reset_top_timer() -> void:
+	_top_timer = randf_range(top_spawn_interval_min, top_spawn_interval_max)
+
+
+## 模式1：屏幕右侧横向推进
+func _spawn_right_flank() -> void:
+	if not enemy_scene:
 		return
 
-	# 随机决定哪侧有树（或两侧）
-	var spawn_top: bool = randf() > 0.3
-	var spawn_bottom: bool = randf() > 0.3
+	var count: int = randi_range(right_spawn_count_min, right_spawn_count_max)
+	var camera_right: float = _camera.get_screen_center_position().x + _camera.get_viewport().get_visible_rect().size.x * 0.6
 
-	if spawn_top:
-		var offset_y: float = -randf_range(120.0, 250.0)
-		_spawn_single_tree(x, ground_y + offset_y)
+	for _i in range(count):
+		var enemy: EnemyBase = enemy_scene.instantiate() as EnemyBase
+		if enemy == null:
+			continue
 
-	if spawn_bottom:
-		var offset_y: float = randf_range(120.0, 250.0)
-		_spawn_single_tree(x, ground_y + offset_y)
+		# 右侧地面位置，Y 略有随机偏移
+		var spawn_y: float = ground_y + randf_range(-20.0, 40.0)
+		enemy.global_position = Vector2(camera_right, spawn_y)
 
+		get_tree().current_scene.add_child(enemy)
 
-func _spawn_single_tree(x: float, y: float) -> void:
-	var tree: Node2D = tree_scene.instantiate()
-	tree.global_position = Vector2(x, y)
-	add_child(tree)
-	_spawned_trees.append(tree)
+		# 向左推进
+		enemy.velocity = Vector2(right_spawn_speed, 0.0)
+		if enemy.has_method("set_spawn_mode"):
+			enemy.set_spawn_mode(SpawnMode.RIGHT_FLANK)
 
-	# 配置树上的敌人生成器
-	var spawner: EnemySpawner = tree.get_node_or_null("EnemySpawner") as EnemySpawner
-	if spawner and enemy_scene:
-		spawner.enemy_scene = enemy_scene
 		if _player_ref:
-			spawner.set_player(_player_ref)
+			enemy.set_target(_player_ref)
+
+		await get_tree().create_timer(0.3).timeout
 
 
-func _cleanup_trees() -> void:
-	if not _camera:
+## 模式2：屏幕顶部高空掉落
+func _spawn_top_drop() -> void:
+	if not enemy_scene:
 		return
 
-	var camera_left: float = _camera.get_screen_center_position().x - despawn_behind_distance
-	var to_remove: Array[Node2D] = []
+	var count: int = randi_range(top_spawn_count_min, top_spawn_count_max)
 
-	for tree in _spawned_trees:
-		if not is_instance_valid(tree):
-			to_remove.append(tree)
-		elif tree.global_position.x < camera_left:
-			to_remove.append(tree)
+	for _i in range(count):
+		var enemy: EnemyBase = enemy_scene.instantiate() as EnemyBase
+		if enemy == null:
+			continue
 
-	for tree in to_remove:
-		_spawned_trees.erase(tree)
-		if is_instance_valid(tree):
-			tree.queue_free()
+		# 有绑定节点 → 从节点位置生成
+		if top_spawn_node and is_instance_valid(top_spawn_node):
+			var offset_x: float = randf_range(-20.0, 20.0)
+			var offset_y: float = randf_range(-10.0, 10.0)
+			enemy.global_position = top_spawn_node.global_position + Vector2(offset_x, offset_y)
+		else:
+			# 无绑定节点 → 相机上方随机X
+			var cam_center: Vector2 = _camera.get_screen_center_position()
+			var viewport_width: float = _camera.get_viewport().get_visible_rect().size.x * 0.5
+			var spawn_x: float = cam_center.x + randf_range(-viewport_width * 0.8, viewport_width * 0.8)
+			var spawn_y: float = cam_center.y + top_spawn_height
+			enemy.global_position = Vector2(spawn_x, spawn_y)
+
+		get_tree().current_scene.add_child(enemy)
+
+		# 自由落体
+		enemy.velocity = Vector2(randf_range(-30.0, 30.0), 200.0)
+		if enemy.has_method("set_spawn_mode"):
+			enemy.set_spawn_mode(SpawnMode.TOP_DROP)
+
+		if _player_ref:
+			enemy.set_target(_player_ref)
+
+		await get_tree().create_timer(0.25).timeout
 
 
 func _find_camera() -> void:

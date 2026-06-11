@@ -23,3 +23,12 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Office documents
+*.docx
+*.pptx
+*.xlsx
+
+
+# Large video demo
+6ÔÂ11ÈÕ.mp4

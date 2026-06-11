@@ -12,6 +12,12 @@ var _speed: float = 800.0
 ## 飞行方向
 var _direction: Vector2 = Vector2.RIGHT
 
+## 子弹颜色
+var _color: Color = Color.WHITE
+
+## 旋转速度（弧度/秒）
+var _spin_speed: float = 0.0
+
 ## 最大飞行距离（超出后自动销毁）
 @export var max_range: float = 800.0
 
@@ -24,15 +30,22 @@ func _ready() -> void:
 	area_entered.connect(_on_area_entered)
 
 
-func setup(damage: float, speed: float, direction: Vector2) -> void:
+func setup(damage: float, speed: float, direction: Vector2, color: Color = Color.WHITE, spin_speed: float = 0.0) -> void:
 	_damage = damage
 	_speed = speed
 	_direction = direction.normalized()
+	_color = color
+	_spin_speed = spin_speed
+	if $Sprite2D:
+		$Sprite2D.modulate = color
 
 
 func _physics_process(delta: float) -> void:
 	position += _direction * _speed * delta
 	_traveled_distance += _speed * delta
+
+	if _spin_speed != 0.0 and $Sprite2D:
+		$Sprite2D.rotation += _spin_speed * delta
 
 	if _traveled_distance > max_range:
 		_destroy()

@@ -29,8 +29,8 @@ signal boss_health_changed(current_health: float, max_health: float)
 ## 攻击模式切换 [param mode: String] - "melee" 或 "ranged"
 signal attack_mode_changed(mode: String)
 
-## 弹药变化 [param current_ammo: int, param magazine_size: int]
-signal player_ammo_changed(current_ammo: int, magazine_size: int)
+## 弹药变化 [param current_ammo: int, param magazine_size: int, param reserve_ammo: int]
+signal player_ammo_changed(current_ammo: int, magazine_size: int, reserve_ammo: int)
 
 ## 换弹状态 [param is_reloading: bool]
 signal player_reload_state_changed(is_reloading: bool)
@@ -40,3 +40,12 @@ signal damage_number_request(amount: int, position: Vector2, is_critical: bool)
 
 ## 场景过渡请求 [param target_scene: String]
 signal scene_transition_request(target_scene: String)
+
+## 入场动画完成
+signal player_entry_complete
+
+## 玩家对话显示 [param text: String, param world_pos: Vector2]
+signal player_talk_show(text: String, world_pos: Vector2)
+
+## 玩家对话隐藏
+signal player_talk_hide

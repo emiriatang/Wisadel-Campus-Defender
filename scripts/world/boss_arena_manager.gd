@@ -16,19 +16,24 @@ func _ready() -> void:
 
 	if _player and _boss:
 		_boss.set_target(_player)
-		_boss.on_player_entered()
+		_player.suppress_entry_dialogue()
 
-	# 更新玩家位置（放在场景适当位置）
-	if _player:
-		# 确保玩家在BOSS场景内
-		GameManager.set_state(GameManager.GameState.PLAYING)
-
-	# 播放BOSS BGM
-	AudioManager.play_bgm(AudioManager.BGMType.BOSS)
-
-	# 监听BOSS死亡事件
+	# 监听BOSS死亡和玩家死亡
 	EventBus.boss_died.connect(_on_boss_died)
 	EventBus.player_died.connect(_on_player_died)
+
+	# 等待玩家入场动画完成后再激活BOSS
+	if _player and _player.is_entry_complete():
+		_activate_boss()
+	else:
+		EventBus.player_entry_complete.connect(_activate_boss)
+
+
+func _activate_boss() -> void:
+	if _player and _boss and not _boss._player_entered:
+		_boss.on_player_entered()
+		GameManager.set_state(GameManager.GameState.PLAYING)
+		AudioManager.play_bgm(AudioManager.BGMType.BOSS)
 
 
 func _find_player() -> Player:

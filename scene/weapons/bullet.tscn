@@ -7,8 +7,8 @@
 radius = 8.0
 
 [node name="Bullet" type="Area2D"]
-collision_layer = 4
-collision_mask = 2
+collision_layer = 8
+collision_mask = 6
 script = ExtResource("2_bullet_script")
 max_range = 800.0
 

@@ -25,6 +25,7 @@ signal enemy_died
 @export var attack_damage: float = 10.0
 @export var attack_cooldown: float = 1.0
 @export var knockback_resistance: float = 0.5  ## 击退抗性 [0.0-1.0]
+@export var gravity: float = 980.0            ## 重力加速度
 
 # ========== 引用 ==========
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -38,6 +39,8 @@ var _target: Player = null
 var _is_dead: bool = false
 var _stun_timer: float = 0.0
 
+var _ammo_pickup_scene: PackedScene = preload("res://scene/items/ammo_pickup.tscn")
+
 
 func _ready() -> void:
 	_health_component.max_health = max_health
@@ -49,7 +52,16 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if _is_dead:
+		# 死亡后仍受重力，继续 move_and_slide 以处理击飞
+		velocity.y += gravity * delta
+		move_and_slide()
 		return
+
+	# 统一重力
+	if not is_on_floor():
+		velocity.y += gravity * delta
+	else:
+		velocity.y = 0.0
 
 	_update_timers(delta)
 	_update_state_machine(delta)
@@ -85,9 +97,9 @@ func _state_idle(_delta: float) -> void:
 
 
 func _state_falling(_delta: float) -> void:
-	velocity.y += 980.0 * _delta  # 重力
 	if is_on_floor():
 		velocity.y = 0.0
+		velocity.x = 0.0
 		_change_state(EnemyState.CHASING)
 
 
@@ -160,6 +172,13 @@ func _on_died() -> void:
 	_change_state(EnemyState.DEAD)
 	enemy_died.emit()
 
+	# 禁用碰撞（死亡后不阻挡）
+	collision_layer = 0
+	collision_mask = 0
+
+	# 死亡击飞效果
+	velocity = Vector2(randf_range(-100.0, 100.0), -250.0)
+
 	# 播放死亡音效
 	AudioManager.play_monster_die()
 
@@ -170,14 +189,34 @@ func _on_died() -> void:
 	# 全局事件
 	EventBus.enemy_killed.emit(name, global_position)
 
-	# 延迟销毁
-	var tween: Tween = create_tween()
-	tween.tween_property(self, "modulate:a", 0.0, 0.3)
-	tween.tween_callback(queue_free)
+	# 掉落备弹
+	_spawn_ammo_drop()
+
+	# 闪烁红色 → 渐隐消失
+	if _sprite:
+		_sprite.modulate = Color.RED
+		var tween: Tween = create_tween()
+		tween.tween_interval(0.25)
+		tween.tween_property(_sprite, "modulate:a", 0.0, 0.4)
+		tween.parallel().tween_property(_sprite, "scale", Vector2(0.3, 0.3), 0.4)
+
+	await get_tree().create_timer(0.7).timeout
+	queue_free()
 
 
 func _change_state(new_state: EnemyState) -> void:
 	_state = new_state
+
+
+func _spawn_ammo_drop() -> void:
+	if not _ammo_pickup_scene:
+		return
+	# 50% 概率掉落
+	if randf() > 0.5:
+		return
+	var drop: Node2D = _ammo_pickup_scene.instantiate()
+	drop.global_position = global_position + Vector2(randf_range(-10.0, 10.0), -10.0)
+	get_tree().current_scene.add_child(drop)
 
 
 ## 设置目标玩家
